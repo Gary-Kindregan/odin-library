@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <h1 class="header">Library</h1>
+    <div class="library"></div>
+    <form class="new-book-form" method="post">
+      <h2>Add New Book</h2>
+      <div>
+        <label for="title">Title</label>
+        <input type="text" name="title" id="title" />
+      </div>
+      <div>
+        <label for="author">Author</label>
+        <input type="text" name="author" id="author" />
+      </div>
+      <div>
+        <label for="number-of-pages">How many pages does this book have?</label>
+        <input type="number" name="number-of-pages" id="number-of-pages" />
+      </div>
+      <div>
+        <label for="has-read-book">Have you read this book?</label>
+        <input type="checkbox" name="has-read-book" id="has-read-book" />
+      </div>
+      <button>Add Book</button>
+    </form>
+  </body>
+</html>
