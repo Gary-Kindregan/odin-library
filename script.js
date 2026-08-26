@@ -1,77 +1,82 @@
-const LIBRARY_CONTAINER = document.querySelector(".library");
-const FORM = document.querySelector("form");
+function Library() {
+    this.books = [];
 
-FORM.addEventListener("submit", (evt) => {
-  evt.preventDefault();
-  addBookToLibrary(
-    FORM.title.value,
-    FORM.author.value,
-    FORM["number-of-pages"].value,
-    FORM["has-read-book"].checked ? "Read" : "Not Read Yet",
-  );
+    this.addBook = function (book) {
+        this.books.push(book);
+        this.displayBooks();
+    };
 
-  displayBooks();
-  FORM.reset();
-});
+    this.removeBook = function (bookIdToDelete) {
+        this.books = this.books.filter((book) => book.id != bookIdToDelete);
+        this.displayBooks();
+    };
+
+    this.displayBooks = function () {
+        const libraryContainer = document.querySelector(".library");
+        libraryContainer.innerHTML = "";
+        this.books.forEach((book) => {
+            libraryContainer.appendChild(createBookCard(book));
+        });
+    };
+}
 
 function Book(title, author, numPages, hasRead) {
-  this.id = crypto.randomUUID();
-  this.title = title;
-  this.author = author;
-  this.numPages = numPages;
-  this.hasRead = hasRead;
-}
-
-var myLibrary = [];
-
-function addBookToLibrary(title, author, numPages, hasRead) {
-  myLibrary.push(new Book(title, author, numPages, hasRead));
-}
-
-function displayBooks() {
-  LIBRARY_CONTAINER.innerHTML = "";
-  myLibrary.forEach((book) => {
-    LIBRARY_CONTAINER.appendChild(createBookCard(book));
-  });
+    this.id = crypto.randomUUID();
+    this.title = title;
+    this.author = author;
+    this.numPages = numPages;
+    this.hasRead = hasRead;
+    this.htmlCard = createBookCard(this);
 }
 
 function createBookCard(book) {
-  const bookDiv = document.createElement("div");
-  bookDiv.classList.add("book-card");
-  bookDiv.setAttribute("data-id", book.id);
+    const bookDiv = document.createElement("div");
+    bookDiv.classList.add("book-card");
+    bookDiv.setAttribute("data-id", book.id);
 
-  const header = document.createElement("h3");
-  header.classList.add("title");
-  header.textContent = book.title;
+    const header = document.createElement("h3");
+    header.classList.add("title");
+    header.textContent = book.title;
 
-  const readStatus = document.createElement("em");
-  readStatus.classList.add("read-status");
-  readStatus.textContent = book.hasRead;
+    const readStatus = document.createElement("em");
+    readStatus.classList.add("read-status");
+    readStatus.textContent = book.hasRead;
 
-  const author = document.createElement("p");
-  author.classList.add("author");
-  author.textContent = "by " + book.author;
+    const author = document.createElement("p");
+    author.classList.add("author");
+    author.textContent = "by " + book.author;
 
-  const pages = document.createElement("p");
-  pages.classList.add("pages");
-  pages.textContent = book.numPages + " Pages";
+    const pages = document.createElement("p");
+    pages.classList.add("pages");
+    pages.textContent = book.numPages + " Pages";
 
-  const button = document.createElement("button");
-  button.textContent = "Remove Book";
-  button.addEventListener("click", (evt) => {
-    removeBookFromLibrary(evt.target.parentNode.dataset.id);
-  });
+    const button = document.createElement("button");
+    button.textContent = "Remove Book";
+    button.addEventListener("click", (evt) => {
+        library.removeBook(evt.target.parentNode.dataset.id);
+    });
 
-  bookDiv.append(header, readStatus, author, pages, button);
-  return bookDiv;
+    bookDiv.append(header, readStatus, author, pages, button);
+    return bookDiv;
 }
 
-function removeBookFromLibrary(bookIdToDelete) {
-  myLibrary = myLibrary.filter((book) => book.id != bookIdToDelete);
-  displayBooks();
-}
+const form = document.querySelector("form");
+form.addEventListener("submit", (evt) => {
+    evt.preventDefault();
+    library.addBook(
+        new Book(
+            this.title.value,
+            this.author.value,
+            this["number-of-pages"].value,
+            this["has-read-book"].checked ? "Read" : "Not Read Yet",
+        ),
+    );
 
-addBookToLibrary("The Hobbit", "J.R.R Tolkien", 295, true);
-addBookToLibrary("The Midnight Library", "Matt Haig", 100, true);
-addBookToLibrary("Dungeon Crawler Carl", "Matt Dinniman", 450, false);
-displayBooks();
+    form.reset();
+});
+
+const library = new Library();
+library.addBook(new Book("The Hobbit", "J.R.R Tolkien", 295, true));
+library.addBook(new Book("The Midnight Library", "Matt Haig", 100, true));
+library.addBook(new Book("Dungeon Crawler Carl", "Matt Dinniman", 350, false));
+library.displayBooks();
